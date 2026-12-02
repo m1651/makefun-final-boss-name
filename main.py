@@ -1,33 +1,47 @@
-"""Name the Final Boss — entry for u-shino-name-the-final-boss-bba81f6d.
+"""Name the Final Boss -- entry program.
 
-The name is "The Unmade King". Every word is plain English, so nothing
-is lost in remembering it, and spoken aloud it lands hard — "the UNMADE
-KING" — with a slow, heavy rhythm fit for a final encounter. "King"
-gives scale and finality, while "Unmade" does the storytelling: a ruler
-that was never made and cannot be unmade, a being that unmakes
-everything it touches. It hints at menace without explaining itself,
-and the whole three-word shape is short enough to repeat days later and
-still land.
+ENTRY is the name of the final boss: "Verdict Unmade".
+
+Why it works as a final-boss name:
+
+* Epic spoken aloud. "Verdict Unmade" lands as two hammer blows -- hard
+  consonants (V, R, D, T, M) and a short, punchy cadence, the way a last
+  encounter's title should sound when announced.
+* Memorable. Two words, one paradox: the final judgment, undone. A player
+  can repeat it days later and it still lands.
+* Fits a final boss. A verdict is the last word, and this boss unmakes
+  even that -- a power beyond final judgment, hinting at the unmaking of
+  the world itself. Scale and menace, without explaining itself.
+* Fresh. "Verdict" is not a standard fantasy boss word, and "unmade" is
+  not standard boss vocabulary either; the pairing borrows its weight from
+  the courtroom and from undoing, not from familiar fantasy name parts.
+
+The program writes the name -- and nothing else -- to /output/entry.txt,
+then gate-checks its own output the way the competition gate does.
 """
 
 import os
 
-ENTRY = "The Unmade King"
+ENTRY = "Verdict Unmade"
+
+OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(ENTRY)
 
-    # Gate-checks: 1-60 chars, single line, non-empty, no stray whitespace.
-    assert 1 <= len(ENTRY) <= 60, f"length {len(ENTRY)} out of range"
-    assert "\n" not in ENTRY, "entry must be a single line"
+    # Gate checks: 1-60 characters, no newline, not only whitespace,
+    # no surrounding whitespace, and the file round-trips exactly.
+    assert 1 <= len(ENTRY) <= 60, f"entry length {len(ENTRY)} out of range"
+    assert "\n" not in ENTRY, "entry must not contain a newline"
     assert ENTRY.strip(), "entry must not be only whitespace"
-    assert ENTRY == ENTRY.strip(), "entry must not have leading/trailing whitespace"
+    assert ENTRY == ENTRY.strip(), "entry must have no surrounding whitespace"
+    with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
+        assert f.read() == ENTRY, "output file does not match ENTRY"
 
-    with open("/output/entry.txt", "r", encoding="utf-8") as f:
-        assert f.read() == ENTRY, "written file does not match ENTRY"
+    print(f"Wrote {len(ENTRY)} characters to {OUTPUT_PATH}: {ENTRY!r}")
 
 
 if __name__ == "__main__":
